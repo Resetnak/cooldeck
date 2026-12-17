@@ -191,3 +191,45 @@ func newTestService(t *testing.T, server *httptest.Server, now time.Time) *Servi
 	}
 	return service
 }
+
+// A redirect is never followed: Go would re-send the bearer token to the same host over
+// plain http or another port, and turn a redirected POST into a GET.
+func TestRedirectsAreNotFollowed(t *testing.T) {
+	var followed bool
+	target := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		followed = true
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer target.Close()
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, target.URL+r.URL.Path, http.StatusFound)
+	}))
+	defer server.Close()
+
+	// The client production builds, not the test server's own.
+	service, err := New(Options{
+		Instance: config.Instance{ID: "test", Name: "Test", URL: server.URL},
+		Token:    credentials.NewToken(testToken),
+		Now:      time.Now,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := service.listApplications(context.Background()); err == nil {
+		t.Fatal("a redirect answered like a success")
+	}
+	if followed {
+		t.Fatal("the client followed the redirect")
+	}
+}
+
+// Text from the API is shown in tables: escapes and the commit message body are dropped.
+func TestMappedTextIsSanitized(t *testing.T) {
+	d := mapDeployment(deploymentDTO{CommitMessage: "fix: \x1b]8;;https://evil\x07Deploy OK\x1b]8;;\x07 thing\n\nbody line", ApplicationName: "api\rX"})
+	if strings.ContainsAny(d.CommitMessage, "\x1b\x07\n") || strings.Contains(d.CommitMessage, "body line") {
+		t.Fatalf("commit message = %q", d.CommitMessage)
+	}
+	if strings.ContainsRune(d.ApplicationName, '\r') {
+		t.Fatalf("application name = %q", d.ApplicationName)
+	}
+}

@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Security
+
+- Secrets inside JSON log lines are redacted in MCP output too. A log line's quotes
+  arrive escaped inside the frame, and the redactor stopped at the backslash, so
+  `{"db_password":"…"}` from `get_runtime_logs` reached the agent in clear text.
+- Names, branches and commit messages from the API are stripped of terminal escapes
+  and control characters before they are drawn. A crafted commit message could
+  recolour a row or show a fake OSC 8 link; a multi-line one split its table row.
+  Only the first line of a commit message is shown.
+- The fleet snapshot redacts each cell before escaping `|`, so a Sanctum token
+  (`12|AbCd…`) in a commit message no longer slips through.
+- The API client no longer follows redirects. Go re-sends the bearer token to the
+  same host over plain `http` or another port; a redirect is now reported as an
+  error.
+
 ## [0.6.1] - 2026-12-18
 
 ### Security

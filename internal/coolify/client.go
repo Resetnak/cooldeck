@@ -58,7 +58,14 @@ func newClient(opts clientOptions) (*client, error) {
 		if opts.insecure {
 			transport.TLSClientConfig = &tls.Config{InsecureSkipVerify: true} //nolint:gosec // explicit per-instance opt-in
 		}
-		httpClient = &http.Client{Transport: transport, Timeout: defaultTimeout}
+		// No redirects: Go re-sends Authorization to the same host or a subdomain whatever the
+		// scheme or port, so a redirect to http:// would carry the token in clear text, and a
+		// redirected POST turns into a GET. A 3xx comes back as an error to fix the URL by.
+		httpClient = &http.Client{
+			Transport:     transport,
+			Timeout:       defaultTimeout,
+			CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+		}
 	}
 
 	return &client{baseURL: u, token: opts.token, http: httpClient}, nil
