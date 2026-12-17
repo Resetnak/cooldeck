@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Security
+
+- Minimum Go version is now 1.26.12. The weekly govulncheck run found 14
+  standard-library vulnerabilities reachable from CoolDeck in 1.26.6, most of
+  them in `net/http`, plus `crypto/tls` and `crypto/x509`.
+
 ## [0.6.0] - 2026-09-04
 
 ### Security
