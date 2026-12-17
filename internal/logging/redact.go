@@ -43,9 +43,10 @@ var redactPatterns = []redactPattern{
 	// "credentials.go:42" in a stack trace would lose its line number. The
 	// optional quote in group 2 is what lets the value in a JSON pair be
 	// reached - without it the match dies on the quote and only oddly-shaped
-	// values get caught.
+	// values get caught. The backslashes before each quote reach the value in
+	// JSON nested in JSON (a log line inside an MCP frame is escaped once or twice).
 	{regexp.MustCompile(
-		`(?i)([\w-]*(?:token|api[_-]?key|secret|password|passwd|credential|private[_-]?key)[\w-]*)("?\s*[=:]\s*"?)[^\s&"',\\]+`),
+		`(?i)([\w-]*(?:token|api[_-]?key|secret|password|passwd|credential|private[_-]?key)[\w-]*)(\\*"?\s*[=:]\s*\\*"?)[^\s&"',\\]+`),
 		"${1}${2}" + Mask},
 }
 

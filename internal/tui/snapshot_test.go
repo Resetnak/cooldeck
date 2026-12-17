@@ -72,6 +72,13 @@ func TestFleetSnapshotRedactsSeededSecrets(t *testing.T) {
 		Status:          domain.DeploymentFailed,
 		CreatedAt:       now.Add(-time.Minute),
 		CommitMessage:   "chore: point at https://ci:hunter2@git.example.com and set JWT=" + jwt,
+	}, {
+		// No key word beside it: only the Sanctum shape gives it away, and the table's "|"
+		// escaping used to hide that shape from the final redaction pass.
+		ApplicationName: "worker",
+		Status:          domain.DeploymentFinished,
+		CreatedAt:       now.Add(-2 * time.Minute),
+		CommitMessage:   "ci: use " + sanctum + " for deploys",
 	}}
 	recentErrors := []string{
 		"Unauthorized: Authorization: Bearer AbCdEfGh12345678 was rejected",

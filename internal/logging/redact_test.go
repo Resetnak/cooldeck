@@ -25,6 +25,10 @@ func TestRedact(t *testing.T) {
 		{"quoted json pair", `{"aws_secret_access_key": "` + secret + `"}`},
 		{"jwt", "session eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dBjftJeZ4CVPmB92K27uhbUJU1p1r_wW1gFWFOEjXk"},
 		{"basic auth url", "cloning https://ci:" + secret + "@git.example.com"},
+		// A JSON log line inside an MCP frame: its quotes arrive escaped once, or twice in the
+		// TextContent copy of the same output.
+		{"json in a frame", `{"text":"{\"level\":\"info\",\"db_password\":\"` + secret + `\"}"}`},
+		{"json in json in a frame", `"{\\\"db_password\\\":\\\"` + secret + `\\\"}"`},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

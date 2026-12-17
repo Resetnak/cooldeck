@@ -8,15 +8,21 @@ import (
 	"github.com/resetnak/cooldeck/internal/domain"
 )
 
+// clean strips terminal escapes and control characters from text the API returns. Names,
+// branches and commit messages are attacker-controlled (anyone who can push a commit), and
+// the renderer keeps SGR, OSC 8 hyperlinks and carriage returns: a crafted message could
+// recolour a failed deploy as finished or show a fake link in the operator's terminal.
+func clean(s string) string { return domain.SanitizeLogText(s) }
+
 func mapApplication(dto applicationDTO) domain.Application {
 	return domain.Application{
 		UUID:          dto.UUID,
-		Name:          dto.Name,
-		Description:   stringValue(dto.Description),
+		Name:          clean(dto.Name),
+		Description:   clean(stringValue(dto.Description)),
 		Status:        domain.ParseStatus(dto.Status),
 		FQDNs:         domain.SplitFQDNs(stringValue(dto.FQDN)),
 		RepositoryURL: dto.GitRepository,
-		Branch:        dto.GitBranch,
+		Branch:        clean(dto.GitBranch),
 		CommitSHA:     dto.GitCommitSHA,
 		BuildPack:     dto.BuildPack,
 		HealthCheck: domain.HealthCheck{
@@ -41,18 +47,19 @@ func mapDeployment(dto deploymentDTO) domain.Deployment {
 	deployment := domain.Deployment{
 		UUID:            dto.DeploymentUUID,
 		ApplicationUUID: dto.ApplicationID,
-		ApplicationName: dto.ApplicationName,
+		ApplicationName: clean(dto.ApplicationName),
 		Status:          domain.ParseDeploymentStatus(dto.Status),
 		CommitSHA:       dto.Commit,
-		CommitMessage:   dto.CommitMessage,
-		Trigger:         deploymentTrigger(dto),
-		ForceBuild:      dto.ForceRebuild,
-		Rollback:        dto.Rollback,
-		RestartOnly:     dto.RestartOnly,
-		ServerName:      dto.ServerName,
-		StartedAt:       created,
-		CreatedAt:       created,
-		UpdatedAt:       updated,
+		// The subject only: Coolify stores the whole message, and its body split table rows.
+		CommitMessage: clean(strings.SplitN(dto.CommitMessage, "\n", 2)[0]),
+		Trigger:       deploymentTrigger(dto),
+		ForceBuild:    dto.ForceRebuild,
+		Rollback:      dto.Rollback,
+		RestartOnly:   dto.RestartOnly,
+		ServerName:    clean(dto.ServerName),
+		StartedAt:     created,
+		CreatedAt:     created,
+		UpdatedAt:     updated,
 		// Logs stay unparsed here on purpose: list endpoints carry the full
 		// build log of every deployment, and nothing reads it from a list.
 		// DeploymentLogs parses the one deployment actually opened.

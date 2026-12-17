@@ -101,7 +101,8 @@ func fleetSnapshotMarkdown(
 	// here crossed a trust boundary - commit messages, application names and
 	// Coolify's own error text are all attacker- or accident-controlled.
 	out := b.String()
-	if safe := logging.Redact(out); safe != out {
+	// Cells are already redacted (before their "|" is escaped), so a mask in the text counts too.
+	if safe := logging.Redact(out); safe != out || strings.Contains(safe, logging.Mask) {
 		out = safe + "\n_Credential-shaped values were replaced with " + logging.Mask + " before copying._\n"
 	}
 	return out
@@ -109,7 +110,9 @@ func fleetSnapshotMarkdown(
 
 // snapshotCell sanitises a value and keeps it from breaking the markdown table.
 func snapshotCell(s string) string {
-	s = domain.SanitizeLogText(strings.TrimSpace(s))
+	// Redacted before "|" is escaped: a Sanctum token reads "12|AbCd…", and "12\|AbCd…" no
+	// longer matched, so the final pass let it through.
+	s = logging.Redact(domain.SanitizeLogText(strings.TrimSpace(s)))
 	if s == "" {
 		return "-"
 	}
