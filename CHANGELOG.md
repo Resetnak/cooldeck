@@ -7,11 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-18
+
 ### Security
 
 - Minimum Go version is now 1.26.12. The weekly govulncheck run found 14
   standard-library vulnerabilities reachable from CoolDeck in 1.26.6, most of
   them in `net/http`, plus `crypto/tls` and `crypto/x509`.
+
+### Changed
+
+- Dependency updates: Bubble Tea 2.0.10, Bubbles 2.2.1, Lip Gloss 2.0.6 and the
+  MCP Go SDK 1.8.0.
 
 ## [0.6.0] - 2026-09-04
 
@@ -231,7 +238,8 @@ Packaging only - the binary is identical to 0.1.0.
 - Tokens excluded from logs, toasts, and diagnostics
 - Browser open restricted to http(s) URLs
 
-[Unreleased]: https://github.com/Resetnak/cooldeck/compare/v0.5.2...HEAD
+[Unreleased]: https://github.com/Resetnak/cooldeck/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/Resetnak/cooldeck/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/Resetnak/cooldeck/compare/v0.5.2...v0.6.0
 [0.5.2]: https://github.com/Resetnak/cooldeck/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/Resetnak/cooldeck/compare/v0.5.0...v0.5.1
