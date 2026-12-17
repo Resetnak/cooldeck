@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-18
+
 ### Security
 
 - Secrets inside JSON log lines are redacted in MCP output too. A log line's quotes
@@ -253,7 +255,8 @@ Packaging only - the binary is identical to 0.1.0.
 - Tokens excluded from logs, toasts, and diagnostics
 - Browser open restricted to http(s) URLs
 
-[Unreleased]: https://github.com/Resetnak/cooldeck/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/Resetnak/cooldeck/compare/v0.6.2...HEAD
+[0.6.2]: https://github.com/Resetnak/cooldeck/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/Resetnak/cooldeck/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/Resetnak/cooldeck/compare/v0.5.2...v0.6.0
 [0.5.2]: https://github.com/Resetnak/cooldeck/compare/v0.5.1...v0.5.2
