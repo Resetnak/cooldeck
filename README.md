@@ -1,6 +1,7 @@
 <div align="center">
+  <img src="assets/icon.png" alt="CoolDeck" width="84">
 
-# 🎛️ CoolDeck
+# CoolDeck
 
 **Your Coolify fleet, one keystroke away.**
 
@@ -13,12 +14,13 @@ from the terminal you already have open.
 
 [![CI](https://github.com/Resetnak/cooldeck/actions/workflows/ci.yml/badge.svg)](https://github.com/Resetnak/cooldeck/actions/workflows/ci.yml)
 [![Security](https://github.com/Resetnak/cooldeck/actions/workflows/security.yml/badge.svg)](https://github.com/Resetnak/cooldeck/actions/workflows/security.yml)
-[![Go](https://img.shields.io/badge/Go-1.26.5%2B-00ADD8?logo=go&logoColor=white)](go.mod)
+[![Go](https://img.shields.io/badge/Go-1.26.12%2B-00ADD8?logo=go&logoColor=white)](go.mod)
 [![Go Report Card](https://goreportcard.com/badge/github.com/resetnak/cooldeck)](https://goreportcard.com/report/github.com/resetnak/cooldeck)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Platforms](https://img.shields.io/badge/tested-Linux%20%C2%B7%20macOS%20%C2%B7%20Windows-yellow)](.github/workflows/ci.yml)
 [![Coolify API](https://img.shields.io/badge/Coolify-API%20v1-8B5CF6)](docs/coolify-api.md)
 [![Release](https://img.shields.io/github/v/release/Resetnak/cooldeck?color=brightgreen)](https://github.com/Resetnak/cooldeck/releases/latest)
+[![Stars this month](https://repometer.online/badge/Resetnak/cooldeck/stars-30d.svg)](https://repometer.online/p/Resetnak/cooldeck)
 
 <br>
 
@@ -28,11 +30,9 @@ from the terminal you already have open.
 
 </div>
 
-<div align="center">
-  <img src="assets/demo.gif" alt="CoolDeck in demo mode: filtering a degraded application, searching its runtime logs, confirming a deploy, and watching the new deployment appear in the active queue" width="900">
-
-  <sub>One degraded app, start to finish: <code>/</code> to filter, <code>enter</code> for the detail, <code>l</code> for runtime logs, <code>d</code> to redeploy behind a confirmation, <code>2</code> <code>a</code> to watch it land in the active queue. Rendered from <a href="cassette.tape">cassette.tape</a>.</sub>
-</div>
+<p align="center">
+  <img src="assets/banner.png" alt="CoolDeck: a keyboard-first terminal dashboard for Coolify, shown against several application list screenshots" width="900">
+</p>
 
 **Try the whole UI in one line - no Coolify instance, no token, no network:**
 
@@ -83,6 +83,13 @@ your config, pulls a token out of your OS keyring, and renders.
 2. **Create a Coolify API token**: in Coolify, *profile → API tokens*. Give it the least privilege you can live with (`read` plus only the write scopes you actually want).
 3. **Connect**: `cooldeck setup` walks you through URL, token and keyring storage.
 4. **Use it**: `cooldeck`. Press `?` for the key map, `:` for the command palette, `/` to filter.
+
+
+<div align="center">
+  <img src="assets/demo.gif" alt="CoolDeck in demo mode: filtering a degraded application, searching its runtime logs, confirming a deploy, and watching the new deployment appear in the active queue" width="900">
+
+  <sub>One degraded app, start to finish: <code>/</code> to filter, <code>enter</code> for the detail, <code>l</code> for runtime logs, <code>d</code> to redeploy behind a confirmation, <code>2</code> <code>a</code> to watch it land in the active queue. Rendered from <a href="cassette.tape">cassette.tape</a>.</sub>
+</div>
 
 ---
 
@@ -240,7 +247,7 @@ Full map: press `?` in the app, or read [docs/keybindings.md](docs/keybindings.m
 ## 📦 Installation
 
 **No runtime dependencies.** Every option below leaves you with a single static binary; only building
-from source needs a toolchain (Go **1.26.5+**, no CGO).
+from source needs a toolchain (Go **1.26.12+**, no CGO).
 
 ### Option 1: Homebrew (macOS)
 
@@ -407,6 +414,7 @@ cooldeck version                  version, commit, build date
 ## 🔒 Security
 
 - **Tokens stay out of sight**: never rendered in the UI, never written to logs, toasts or the diagnostics export - [`internal/logging/redact.go`](internal/logging/redact.go) enforces the log side, and the diagnostics dump is secret-free by construction.
+- **Anything that leaves the app is redacted**: the fleet snapshot, the diagnostics export, every copy to the clipboard and every frame the MCP server sends pass through the same redactor, so a credential that slipped into a commit message or a runtime log does not travel with the paste. Logs on screen stay untouched.
 - **Log output is sanitised**: raw ANSI control sequences from a remote log stream cannot repaint your terminal.
 - **Only `http`/`https`** URLs are ever handed to the browser.
 - **Deleting an instance** removes the *local* config entry and its keyring item. It never touches anything in Coolify.
@@ -481,6 +489,12 @@ databases and servers, and a non-interactive CLI for scripts and CI.
 Bug reports, feature requests and PRs are welcome - see [CONTRIBUTING.md](CONTRIBUTING.md) for the
 local setup, the golden-test workflow and what `make check` expects before review. Participation is
 covered by the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## 👤 Author
+
+CoolDeck is built and maintained by [Alexandr Rešetňak](https://resetnak.cz/en/) - a senior PHP
+backend developer in Prague who runs his own products on Coolify. Find him on
+[GitHub](https://github.com/Resetnak).
 
 ## 📄 License
 

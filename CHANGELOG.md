@@ -7,6 +7,61 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Security
+
+- Minimum Go version is now 1.26.12. The weekly govulncheck run found 14
+  standard-library vulnerabilities reachable from CoolDeck in 1.26.6, most of
+  them in `net/http`, plus `crypto/tls` and `crypto/x509`.
+
+## [0.6.0] - 2026-09-04
+
+### Security
+
+- Credential-shaped values are redacted everywhere data leaves the app, not
+  only in logs: the fleet snapshot and diagnostics export, any text copied to
+  the clipboard, every frame the MCP server writes to stdout, and the
+  diagnostics of a failed `token_source = "command"`. The redactor now also
+  recognises JWTs, basic-auth URLs and prefixed env names such as
+  `DATABASE_PASSWORD`, and the snapshot says when it replaced something.
+
+### Changed
+
+- The fleet snapshot lists each deployment's UUID, so a pasted line can be
+  fed straight back to `get_deployment_logs`, and states how many
+  deployments were truncated.
+
+## [0.5.2] - 2026-09-04
+
+### Fixed
+
+- Sidebar counts no longer sit on a raised background block that broke the
+  layout; they render as plain muted digits aligned right. The row budget
+  also overflowed by one column, which the old badge padding was hiding
+
+## [0.5.1] - 2026-09-04
+
+### Fixed
+
+- Theme background no longer drops out after the first styled fragment on a
+  line. Nested style resets fell back to the host terminal colour, which made
+  the light theme render as white islands on a non-white terminal
+
+## [0.5.0] - 2026-08-29
+
+### Added
+
+- Container terminal: `T` on an application opens an interactive shell inside
+  its container, connected over SSH (`ssh_host` per instance in the config;
+  the Coolify API has no exec endpoint). A picker lists every running
+  container before connecting, mirroring the web terminal's choice for
+  multi-container applications
+
+### Changed
+
+- Minimum Go version is now 1.26.6, which closes four standard-library
+  advisories (`GO-2026-6218`, `GO-2026-6090`, `GO-2026-5972`, `GO-2026-5026`)
+  that `govulncheck` flagged against 1.26.5
+
 ## [0.4.0] - 2026-08-09
 
 ### Added
@@ -176,7 +231,11 @@ Packaging only - the binary is identical to 0.1.0.
 - Tokens excluded from logs, toasts, and diagnostics
 - Browser open restricted to http(s) URLs
 
-[Unreleased]: https://github.com/Resetnak/cooldeck/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/Resetnak/cooldeck/compare/v0.5.2...HEAD
+[0.6.0]: https://github.com/Resetnak/cooldeck/compare/v0.5.2...v0.6.0
+[0.5.2]: https://github.com/Resetnak/cooldeck/compare/v0.5.1...v0.5.2
+[0.5.1]: https://github.com/Resetnak/cooldeck/compare/v0.5.0...v0.5.1
+[0.5.0]: https://github.com/Resetnak/cooldeck/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/Resetnak/cooldeck/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/Resetnak/cooldeck/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/Resetnak/cooldeck/compare/v0.3.0...v0.3.1

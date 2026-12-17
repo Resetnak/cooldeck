@@ -1,6 +1,7 @@
 <div align="center">
+  <img src="assets/icon.png" alt="CoolDeck" width="84">
 
-# 🎛️ CoolDeck
+# CoolDeck
 
 **Vaše Coolify flotila na jedno stisknutí klávesy.**
 
@@ -13,12 +14,13 @@ z terminálu, který stejně máte otevřený.
 
 [![CI](https://github.com/Resetnak/cooldeck/actions/workflows/ci.yml/badge.svg)](https://github.com/Resetnak/cooldeck/actions/workflows/ci.yml)
 [![Bezpečnost](https://github.com/Resetnak/cooldeck/actions/workflows/security.yml/badge.svg)](https://github.com/Resetnak/cooldeck/actions/workflows/security.yml)
-[![Go](https://img.shields.io/badge/Go-1.26.5%2B-00ADD8?logo=go&logoColor=white)](go.mod)
+[![Go](https://img.shields.io/badge/Go-1.26.12%2B-00ADD8?logo=go&logoColor=white)](go.mod)
 [![Go Report Card](https://goreportcard.com/badge/github.com/resetnak/cooldeck)](https://goreportcard.com/report/github.com/resetnak/cooldeck)
 [![Licence: MIT](https://img.shields.io/badge/Licence-MIT-green.svg)](LICENSE)
 [![Platformy](https://img.shields.io/badge/testov%C3%A1no-Linux%20%C2%B7%20macOS%20%C2%B7%20Windows-yellow)](.github/workflows/ci.yml)
 [![Coolify API](https://img.shields.io/badge/Coolify-API%20v1-8B5CF6)](docs/coolify-api.md)
 [![Release](https://img.shields.io/github/v/release/Resetnak/cooldeck?color=brightgreen)](https://github.com/Resetnak/cooldeck/releases/latest)
+[![Hvězdy za měsíc](https://repometer.online/badge/Resetnak/cooldeck/stars-30d.svg)](https://repometer.online/p/Resetnak/cooldeck)
 
 <br>
 
@@ -27,6 +29,10 @@ z terminálu, který stejně máte otevřený.
 [Rychlý start](#-rychlý-start) · [Vlastnosti](#-hlavní-vlastnosti) · [Fleet tail](#-fleet-tail) · [MCP](#-vaše-flotila-ve-vašem-agentovi) · [Srovnání](#-srovnání) · [Klávesové zkratky](#-klávesové-zkratky) · [Instalace](#-instalace) · [Konfigurace](#-konfigurace) · [Bezpečnost](#-bezpečnost) · [Přispívání](CONTRIBUTING.md)
 
 </div>
+
+<p align="center">
+  <img src="assets/banner.png" alt="CoolDeck: terminálový dashboard pro Coolify ovládaný z klávesnice, na pozadí několik snímků seznamu aplikací" width="900">
+</p>
 
 <div align="center">
   <img src="assets/demo.gif" alt="CoolDeck v demo režimu: filtrování degradované aplikace, hledání v runtime logách, potvrzení deploye a nový deployment v aktivní frontě" width="900">
@@ -240,7 +246,7 @@ Kompletní mapa: v aplikaci `?`, nebo [docs/keybindings.md](docs/keybindings.md)
 ## 📦 Instalace
 
 **Žádné runtime závislosti.** Každá varianta níž vám dá jednu statickou binárku; toolchain
-potřebuje jen build ze zdrojáků (Go **1.26.5+**, bez CGO).
+potřebuje jen build ze zdrojáků (Go **1.26.12+**, bez CGO).
 
 ### Varianta 1: Homebrew (macOS)
 
@@ -408,6 +414,7 @@ cooldeck version                  verze, commit, datum buildu
 ## 🔒 Bezpečnost
 
 - **Tokeny zůstávají mimo dohled**: nikdy se nevykreslí v UI, nikdy nejdou do logů, toastů ani do exportu diagnostiky - logovací stranu hlídá [`internal/logging/redact.go`](internal/logging/redact.go) a diagnostický výpis je bez tajemství z principu.
+- **Cokoliv, co aplikaci opouští, je redigováno**: snapshot flotily, export diagnostiky, každé kopírování do schránky i každý rámec, který posílá MCP server, procházejí stejným redaktorem. Credential, který proklouzl do commit message nebo runtime logu, tak s vložením neputuje dál. Logy na obrazovce zůstávají netknuté.
 - **Výstup logů se sanitizuje**: syrové ANSI řídicí sekvence ze vzdáleného log streamu vám nepřekreslí terminál.
 - **Do prohlížeče jdou jen `http`/`https`** URL.
 - **Smazání instance** odstraní *lokální* záznam v konfiguraci a jeho položku v keyringu. V Coolify se nedotkne ničeho.
@@ -483,6 +490,12 @@ databáze a servery a neinteraktivní CLI pro skripty a CI.
 Hlášení chyb, návrhy funkcí i PR jsou vítané - v [CONTRIBUTING.md](CONTRIBUTING.md) najdete lokální
 setup, workflow golden testů a co má projít před review přes `make check`. Účast se řídí
 [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## 👤 Autor
+
+CoolDeck vytváří a udržuje [Alexandr Rešetňak](https://resetnak.cz/) - senior PHP backend developer
+z Prahy, který na Coolify provozuje vlastní produkty. Najdete ho i na
+[GitHubu](https://github.com/Resetnak).
 
 ## 📄 Licence
 

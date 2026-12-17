@@ -7,6 +7,7 @@ import (
 	"charm.land/lipgloss/v2"
 
 	"github.com/resetnak/cooldeck/internal/tui/components"
+	"github.com/resetnak/cooldeck/internal/tui/theme"
 	"github.com/resetnak/cooldeck/internal/version"
 )
 
@@ -93,6 +94,7 @@ func (m *Model) helpGroups() []helpGroup {
 				{"s", "start or stop"},
 				{"l / L", "runtime logs / build log"},
 				{"b / o", "open domain / repository"},
+				{"T", "shell in the container over SSH"},
 				{"c", "copy UUID"},
 				{"S", "cycle sort mode"},
 				{"space", "mark for the fleet tail"},
@@ -192,7 +194,7 @@ func (m *Model) renderHelp() string {
 	}
 
 	content := lipgloss.JoinVertical(lipgloss.Left, visible...)
-	return th.Modal.Width(width).Render(content)
+	return theme.Fill(th.Modal.Width(width), content)
 }
 
 // overlayHelp places the help modal over the frame.
