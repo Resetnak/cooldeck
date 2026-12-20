@@ -236,6 +236,7 @@ odpovědi z překonaného požadavku se zahodí místo vykreslení.
 | `f` / `w` | Follow tail / zalamování dlouhých řádků |
 | `/` · `n` · `N` | Hledat · další nález · předchozí nález |
 | `c` | Zkopírovat buffer nebo aktuální nález |
+| `e` | Otevřít buffer logů v `$EDITOR` |
 | `+` / `-` | Víc / míň stahovaných řádků (jen pro tuto session) |
 | `Ctrl+L` | Vyčistit lokální buffer |
 
