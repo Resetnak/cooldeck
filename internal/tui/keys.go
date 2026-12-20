@@ -75,15 +75,16 @@ type KeyMap struct {
 	ExportDiagnostics key.Binding
 
 	// Log view.
-	LogFollow key.Binding
-	LogPause  key.Binding
-	LogWrap   key.Binding
-	LogSearch key.Binding
-	LogNext   key.Binding
-	LogPrev   key.Binding
-	LogClear  key.Binding
-	LogMore   key.Binding
-	LogLess   key.Binding
+	LogFollow    key.Binding
+	LogPause     key.Binding
+	LogWrap      key.Binding
+	LogSearch    key.Binding
+	LogNext      key.Binding
+	LogPrev      key.Binding
+	LogClear     key.Binding
+	LogMore      key.Binding
+	LogLess      key.Binding
+	OpenInEditor key.Binding
 
 	// Confirmation.
 	Confirm key.Binding
@@ -155,15 +156,16 @@ func DefaultKeyMap() KeyMap {
 
 		ExportDiagnostics: key.NewBinding(key.WithKeys("e"), key.WithHelp("e", "export")),
 
-		LogFollow: key.NewBinding(key.WithKeys("f"), key.WithHelp("f", "follow")),
-		LogPause:  key.NewBinding(key.WithKeys("space"), key.WithHelp("space", "pause")),
-		LogWrap:   key.NewBinding(key.WithKeys("w"), key.WithHelp("w", "wrap")),
-		LogSearch: key.NewBinding(key.WithKeys("/"), key.WithHelp("/", "search")),
-		LogNext:   key.NewBinding(key.WithKeys("n"), key.WithHelp("n", "next match")),
-		LogPrev:   key.NewBinding(key.WithKeys("N"), key.WithHelp("N", "prev match")),
-		LogClear:  key.NewBinding(key.WithKeys("ctrl+l"), key.WithHelp("ctrl+l", "clear buffer")),
-		LogMore:   key.NewBinding(key.WithKeys("+", "="), key.WithHelp("+", "more lines")),
-		LogLess:   key.NewBinding(key.WithKeys("-"), key.WithHelp("-", "fewer lines")),
+		LogFollow:    key.NewBinding(key.WithKeys("f"), key.WithHelp("f", "follow")),
+		LogPause:     key.NewBinding(key.WithKeys("space"), key.WithHelp("space", "pause")),
+		LogWrap:      key.NewBinding(key.WithKeys("w"), key.WithHelp("w", "wrap")),
+		LogSearch:    key.NewBinding(key.WithKeys("/"), key.WithHelp("/", "search")),
+		LogNext:      key.NewBinding(key.WithKeys("n"), key.WithHelp("n", "next match")),
+		LogPrev:      key.NewBinding(key.WithKeys("N"), key.WithHelp("N", "prev match")),
+		LogClear:     key.NewBinding(key.WithKeys("ctrl+l"), key.WithHelp("ctrl+l", "clear buffer")),
+		LogMore:      key.NewBinding(key.WithKeys("+", "="), key.WithHelp("+", "more lines")),
+		LogLess:      key.NewBinding(key.WithKeys("-"), key.WithHelp("-", "fewer lines")),
+		OpenInEditor: key.NewBinding(key.WithKeys("e"), key.WithHelp("e", "open in editor")),
 
 		Confirm: key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "confirm")),
 		Cancel:  key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "cancel")),
