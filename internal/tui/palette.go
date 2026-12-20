@@ -150,6 +150,38 @@ func paletteCommands() []paletteCommand {
 			},
 		},
 		{
+			ID:          "open-logs-editor",
+			Title:       "Open logs in editor",
+			Description: "Open the current log buffer in $EDITOR",
+			Shortcut:    "e",
+			Group:       "Navigate",
+			Available: func(m *Model) (bool, string) {
+				if m.screen == screenTail {
+					if strings.TrimSpace(m.tail.Text()) == "" {
+						return false, "no log lines loaded"
+					}
+					return true, ""
+				}
+				if m.screen != screenDetail {
+					return false, "logs not open"
+				}
+				if m.detail.DeploymentLogsOpen() {
+					if m.detail.DeploymentLogCount() == 0 {
+						return false, "no log lines loaded"
+					}
+					return true, ""
+				}
+				if m.detail.Tab() == views.TabRuntimeLogs {
+					if m.detail.RuntimeLogCount() == 0 {
+						return false, "no log lines loaded"
+					}
+					return true, ""
+				}
+				return false, "runtime logs not open"
+			},
+			Run: func(m *Model) tea.Cmd { return m.openLogsInEditor() },
+		},
+		{
 			ID:          "deployments",
 			Title:       "Open deployments",
 			Description: "Show recent deployments for the selected application",

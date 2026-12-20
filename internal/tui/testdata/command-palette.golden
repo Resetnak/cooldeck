@@ -17,12 +17,12 @@
   ? Unknown    san|  Navigate                                                    |
                   |  Open runtime logs                                           |
                   |  l                                                           |
+                  |  Open logs in editor  logs not open   e                      |
                   |  Open deployments                                            |
                   |  L                                                           |
                   |  Open application domain                                     |
                   |  b                                                           |
                   |  Open repository                                             |
                   |  o                                                           |
-                  |  Clipboard                                                   |
-──────────────────|  Copy application UUID                                       |──────────────────
-  ↑↓  select   ent|  c                                                           |             1/12
+──────────────────|  Clipboard                                                   |──────────────────
+  ↑↓  select   ent|  Copy application UUID                                       |             1/12

@@ -541,6 +541,12 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		return m, nil
 
+	case editorDoneMsg:
+		if msg.Err != nil {
+			return m, m.pushToast(components.ToastError, "Editor failed", terminalErrDetail(msg.Err))
+		}
+		return m, nil
+
 	case terminalContainersMsg:
 		if msg.Seq != m.terminalSeq {
 			return m, nil

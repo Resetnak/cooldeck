@@ -205,6 +205,11 @@ func (v *Detail) RuntimeLogText() string {
 	return joinLogLines(v.runtimeLogs)
 }
 
+// RuntimeLogFullText returns the whole runtime log buffer as plain text.
+func (v *Detail) RuntimeLogFullText() string {
+	return joinLogLines(v.runtimeLogs)
+}
+
 // RuntimeLogCount returns how many runtime log lines are currently buffered.
 func (v *Detail) RuntimeLogCount() int { return len(v.runtimeLogs) }
 

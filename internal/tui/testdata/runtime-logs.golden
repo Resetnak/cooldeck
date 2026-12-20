@@ -29,4 +29,4 @@
                    │
                    │
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  space  pause   f  follow   w  wrap   /  search   c  copy   +/-  lines   ctrl+l  clear   ?  more          Runtime Logs
+  space  pause   f  follow   w  wrap   /  search   c  copy   e  editor   +/-  lines   ?  more              Runtime Logs

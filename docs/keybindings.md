@@ -59,6 +59,7 @@ behaviour, footer hints, and the help overlay together.
 | `w` | Wrap long lines |
 | `/` · `n` · `N` | Search · next · previous match |
 | `c` | Copy buffer or current search match |
+| `e` | Open log buffer in `$EDITOR` |
 | `Ctrl+L` | Clear local log buffer |
 | `+` / `-` | Fetch more / fewer lines (session only) |
 
@@ -79,6 +80,7 @@ behaviour, footer hints, and the help overlay together.
 | `w` | Wrap long lines |
 | `/` | Search the merged buffer |
 | `c` | Copy the buffer |
+| `e` | Open the buffer in `$EDITOR` |
 | `esc` / `q` | Back to applications |
 
 ## Instances

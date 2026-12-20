@@ -336,6 +336,7 @@ func (m *Model) footerHints() []components.KeyHint {
 			return []components.KeyHint{
 				{Key: "↑↓", Desc: "scroll"},
 				{Key: "c", Desc: "copy"},
+				{Key: "e", Desc: "editor"},
 				{Key: "ctrl+l", Desc: "clear", Short: "clear"},
 				{Key: "esc", Desc: "deployments"},
 				{Key: "l", Desc: "runtime logs", Short: "runtime"},
@@ -361,6 +362,7 @@ func (m *Model) footerHints() []components.KeyHint {
 				{Key: "w", Desc: "wrap"},
 				{Key: "/", Desc: "search"},
 				{Key: "c", Desc: "copy"},
+				{Key: "e", Desc: "editor"},
 				{Key: "+/-", Desc: "lines"},
 				{Key: "ctrl+l", Desc: "clear", Short: "clear"},
 				{Key: "↑↓", Desc: "scroll"},
@@ -391,6 +393,7 @@ func (m *Model) footerHints() []components.KeyHint {
 			{Key: "w", Desc: "wrap"},
 			{Key: "/", Desc: "search"},
 			{Key: "c", Desc: "copy"},
+			{Key: "e", Desc: "editor"},
 			{Key: "↑↓", Desc: "scroll"},
 			{Key: "esc", Desc: "back"},
 		}

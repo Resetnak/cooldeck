@@ -237,6 +237,7 @@ from a superseded request are dropped rather than rendered.
 | `f` / `w` | Follow tail / wrap long lines |
 | `/` · `n` · `N` | Search · next match · previous match |
 | `c` | Copy the buffer, or the current match |
+| `e` | Open the log buffer in `$EDITOR` |
 | `+` / `-` | More / fewer lines fetched (this session) |
 | `Ctrl+L` | Clear the local buffer |
 

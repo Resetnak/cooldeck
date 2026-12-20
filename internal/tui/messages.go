@@ -126,6 +126,10 @@ type openURLFailedMsg struct{ Err error }
 // ends and the TUI takes the screen back.
 type terminalDoneMsg struct{ Err error }
 
+// editorDoneMsg is delivered when an external editor opened from the log view exits.
+// The temporary log file has already been removed by the command wrapper.
+type editorDoneMsg struct{ Err error }
+
 // terminalContainersMsg carries the running containers found for an
 // application before a terminal session opens. One container connects
 // immediately; several open the picker.

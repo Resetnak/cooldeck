@@ -3,6 +3,7 @@ package tui
 import (
 	"context"
 	"errors"
+	"os"
 	"os/exec"
 	"strconv"
 	"strings"
@@ -12,6 +13,7 @@ import (
 
 	"github.com/resetnak/cooldeck/internal/config"
 	"github.com/resetnak/cooldeck/internal/domain"
+	"github.com/resetnak/cooldeck/internal/logging"
 	"github.com/resetnak/cooldeck/internal/platform"
 	"github.com/resetnak/cooldeck/internal/tui/components"
 	"github.com/resetnak/cooldeck/internal/tui/views"
@@ -548,6 +550,8 @@ func (m *Model) handleDetailKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		return m, m.adjustLogLines(1)
 	case key.Matches(msg, m.keys.LogLess):
 		return m, m.adjustLogLines(-1)
+	case key.Matches(msg, m.keys.OpenInEditor):
+		return m, m.openLogsInEditor()
 	case key.Matches(msg, m.keys.CopyUUID):
 		return m, m.copyFromDetail()
 	case key.Matches(msg, m.keys.Enter):
@@ -632,6 +636,59 @@ func (m *Model) clearActiveLogs() tea.Cmd {
 		return m.pushToast(components.ToastInfo, "Cleared runtime log buffer", "")
 	}
 	return nil
+}
+
+// openLogsInEditor writes the active log buffer to a temp file and opens it in
+// the user's editor. The temp file is removed when the editor exits.
+func (m *Model) openLogsInEditor() tea.Cmd {
+	var (
+		text string
+		name string
+	)
+
+	switch {
+	case m.screen == screenTail:
+		text = m.tail.Text()
+		name = "cooldeck-fleet-tail-*.log"
+	case m.screen == screenDetail && m.detail.DeploymentLogsOpen():
+		text = m.detail.DeploymentLogText()
+		name = "cooldeck-deployment-log-*.log"
+	case m.screen == screenDetail && m.detail.Tab() == views.TabRuntimeLogs:
+		text = m.detail.RuntimeLogFullText()
+		name = "cooldeck-runtime-log-*.log"
+	default:
+		return nil
+	}
+
+	if strings.TrimSpace(text) == "" {
+		return m.pushToast(components.ToastWarning, "Nothing to open", "No log lines loaded.")
+	}
+	text = logging.Redact(text)
+
+	f, err := os.CreateTemp("", name)
+	if err != nil {
+		return m.pushToast(components.ToastError, "Could not create temp file", err.Error())
+	}
+	path := f.Name()
+	if _, err := f.WriteString(text); err != nil {
+		_ = f.Close()
+		_ = os.Remove(path)
+		return m.pushToast(components.ToastError, "Could not write logs", err.Error())
+	}
+	if err := f.Close(); err != nil {
+		_ = os.Remove(path)
+		return m.pushToast(components.ToastError, "Could not write logs", err.Error())
+	}
+
+	cmd, err := platform.EditorCommand(path)
+	if err != nil {
+		_ = os.Remove(path)
+		return m.pushToast(components.ToastError, "Could not open editor", err.Error())
+	}
+	return tea.ExecProcess(cmd, func(err error) tea.Msg {
+		_ = os.Remove(path)
+		return editorDoneMsg{Err: err}
+	})
 }
 
 // copyFromDetail copies the most relevant detail-screen value: log text when a
@@ -936,6 +993,8 @@ func (m *Model) handleTailKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		m.tailSearching = true
 		m.tailSearchText = m.tail.Search()
 		return m, nil
+	case key.Matches(msg, m.keys.OpenInEditor):
+		return m, m.openLogsInEditor()
 	case key.Matches(msg, m.keys.CopyUUID):
 		return m, m.copyText(m.tail.Text(), "Tail copied")
 	}
